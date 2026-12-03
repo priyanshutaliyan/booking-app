@@ -98,6 +98,22 @@ npm run dev
 
 The app runs at `http://localhost:5173` and the API at `http://localhost:5000`.
 
+## Deployment
+
+The backend is configured for Render in `render.yaml`; the frontend can be deployed
+to Vercel.
+
+1. Push the repository to GitHub, then create a Render Blueprint from the repository.
+   Set `MONGO_URI` and `JWT_SECRET` as secret environment variables for the service.
+   Configure MongoDB Atlas network access so the Render service can connect.
+2. Deploy the `client` directory as a Vercel project. Set the build command to
+   `npm run build`, the output directory to `dist`, and the environment variable
+   `VITE_API_URL` to `https://<your-render-service>.onrender.com/api`.
+3. After the Render API is available, redeploy the Vercel project so the frontend
+   build uses the API URL.
+
+Do not commit database credentials or JWT secrets to the repository.
+
 ## Testing the Game
 
 Open two browser windows (one normal and one incognito), log in with two different accounts, open the Game page in both and click Find Match.
